@@ -40,6 +40,7 @@ public sealed class UIManager : MonoBehaviour
     [SerializeField] private Text victoryScoreText;
     [SerializeField] private AudioSource uiAudioSource;
     [SerializeField] private AudioClip uiClickSfx;
+    [SerializeField] private CutscenePlayer cutscenePlayer;
 
     private Coroutine delayedBoardCoroutine;
     private Coroutine hintCoroutine;
@@ -89,6 +90,7 @@ public sealed class UIManager : MonoBehaviour
     private void Update()
     {
         if (isHomeScene) return;
+        if (cutscenePlayer != null && cutscenePlayer.IsPlaying) return;
         var kb = Keyboard.current;
         if (kb == null || !kb.escapeKey.wasPressedThisFrame) return;
         if (GameSession.Instance != null && (GameSession.Instance.IsGameOver || GameSession.Instance.IsVictory))
@@ -166,7 +168,16 @@ public sealed class UIManager : MonoBehaviour
     {
         if (GameSession.Instance != null) GameSession.Instance.MarkVictory();
         if (delayedBoardCoroutine != null) StopCoroutine(delayedBoardCoroutine);
-        delayedBoardCoroutine = StartCoroutine(ShowBoardAfterRealtime(victoryBoard, victoryScoreText, delay));
+        if (cutscenePlayer != null)
+            delayedBoardCoroutine = StartCoroutine(ShowEndingCutsceneAfterRealtime(delay));
+        else
+            delayedBoardCoroutine = StartCoroutine(ShowBoardAfterRealtime(victoryBoard, victoryScoreText, delay));
+    }
+
+    private IEnumerator ShowEndingCutsceneAfterRealtime(float delay)
+    {
+        yield return new WaitForSecondsRealtime(delay);
+        cutscenePlayer.PlayEnding(OnPlayAgain, OnReturnHome);
     }
 
     private IEnumerator ShowBoardAfterRealtime(GameObject board, Text scoreLabel, float delay)
@@ -191,7 +202,10 @@ public sealed class UIManager : MonoBehaviour
         Time.timeScale = 1f;
         PlayClick();
         if (GameSession.Instance != null) GameSession.Instance.ResetRun();
-        SceneManager.LoadScene("01_Stage1_RebirthForest");
+        if (cutscenePlayer != null)
+            cutscenePlayer.PlayOpening(() => SceneManager.LoadScene("01_Stage1_RebirthForest"));
+        else
+            SceneManager.LoadScene("01_Stage1_RebirthForest");
     }
 
     public void OnContinueGame()

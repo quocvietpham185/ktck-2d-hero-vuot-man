@@ -21,8 +21,8 @@ public sealed class CameraFollow2D : MonoBehaviour
     private float currentLookAheadX;
     private float shakeTimer;
     private float shakeMagnitude;
-    private bool lockBossArena;
     private Vector2 arenaLockCenter;
+    private float bossIntroTimer;
     private Coroutine timeFxCoroutine;
 
     [Header("Parallax (Optional)")]
@@ -80,13 +80,13 @@ public sealed class CameraFollow2D : MonoBehaviour
 
     public void LockToBossArena(Vector2 center)
     {
-        lockBossArena = true;
         arenaLockCenter = center;
+        bossIntroTimer = 1.25f;
     }
 
     public void UnlockBossArena()
     {
-        lockBossArena = false;
+        bossIntroTimer = 0f;
     }
 
     public void TriggerShake(float duration = 0.16f, float magnitude = 0.22f)
@@ -127,8 +127,10 @@ public sealed class CameraFollow2D : MonoBehaviour
         }
 
         Vector3 desired;
-        if (lockBossArena)
+        if (bossIntroTimer > 0f)
         {
+            if (GameSession.Instance == null || !GameSession.Instance.IsPaused)
+                bossIntroTimer -= dt;
             desired = new Vector3(arenaLockCenter.x, arenaLockCenter.y, -10f);
         }
         else if (target != null)

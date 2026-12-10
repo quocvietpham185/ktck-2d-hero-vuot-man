@@ -1357,6 +1357,7 @@ GameObject:
   - component: {fileID: 956505287}
   - component: {fileID: 956505286}
   - component: {fileID: 956505285}
+  - component: {fileID: 956505291}
   m_Layer: 0
   m_Name: HomeCanvas
   m_TagString: Untagged
@@ -1496,6 +1497,7 @@ MonoBehaviour:
   victoryScoreText: {fileID: 0}
   uiAudioSource: {fileID: 956505285}
   uiClickSfx: {fileID: 8300000, guid: ea3fc580d25b91d43833bf8ded2dcb30, type: 3}
+  cutscenePlayer: {fileID: 956505291}
 --- !u!114 &956505287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1581,6 +1583,107 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &956505291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 956505284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7fe643906960a14e906ad8ede703995, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutscenePlayer
+  openingSlides:
+  - artwork: {fileID: 21300000, guid: 457b5556bce1eb84dab01571f0f06fad, type: 3}
+    chapterTag: "M\u1EDE \u0110\u1EA6U \u2022 TH\u1EBE GI\u1EDAI TH\u1EF0C"
+    title: "\u0110\xCAM B\xC3O \u0110\u1ED2 \xC1N CU\u1ED0I K\u1EF2"
+    narration: "\u0110\xEAm m\u01B0a b\xE3o cu\u1ED1i k\u1EF3, Tri\u1EC1u g\u1EE5c
+      xu\u1ED1ng b\xE0n ph\xEDm gi\u1EEFa nh\u1EEFng d\xF2ng code cu\u1ED1i c\xF9ng.
+      B\u1EA5t ch\u1EE3t, m\u1ED9t tia s\xE9t d\u1ECB gi\u1EDBi x\xE9 to\u1EA1c m\xE0n
+      h\xECnh, k\xE9o linh h\u1ED3n c\u1EADu v\xE0o v\xF2ng xo\xE1y kh\xF4ng gian..."
+    sfx: {fileID: 8300000, guid: 491eb99ae8c3d54419fb8635dc361fe7, type: 3}
+    flashColor: {r: 1, g: 0.88, b: 0.72, a: 0.85}
+    zoomStart: 1.04
+    zoomEnd: 1.14
+    panStart: {x: -18, y: 0}
+    panEnd: {x: 24, y: -10}
+    autoHoldSeconds: 7.5
+  - artwork: {fileID: 21300000, guid: 49cfd6e63345ea545b5178bb987f4b7e, type: 3}
+    chapterTag: "H\u1ED2I \u1EE8C \u2022 L\u1EE4C \u0110\u1ECAA IGNISVAR"
+    title: "H\u1EAEC C\u1ED0T MA V\u01AF\u01A0NG MALAKOR"
+    narration: "L\u1EE5c \u0111\u1ECBa Ignisvar \u0111ang ch\xECm trong b\xF3ng t\u1ED1i
+      d\u01B0\u1EDBi g\xF3t ch\xE2n H\u1EAFc C\u1ED1t Ma V\u01B0\u01A1ng Malakor.
+      Ch\xEDn m\u1EA3nh \u1EA4n K\xFD Vi\xEAm H\u1ED3n \u0111\xE3 b\u1ECB \u0111\u1EADp
+      v\u1EE1, r\u01A1i r\u1EA3i r\xE1c kh\u1EAFp ba t\u1EA7ng l\xE3nh \u0111\u1ECBa
+      t\u1EED th\u1EA7n..."
+    sfx: {fileID: 8300000, guid: 0a163f44948e6684cb4aebf9a8ec6e7e, type: 3}
+    flashColor: {r: 0.95, g: 0.18, b: 0.22, a: 0.55}
+    zoomStart: 1.02
+    zoomEnd: 1.15
+    panStart: {x: 0, y: -14}
+    panEnd: {x: 0, y: 18}
+    autoHoldSeconds: 7.5
+  - artwork: {fileID: 21300000, guid: ef18cdd25b2bfde40b9e5503ee98483f, type: 3}
+    chapterTag: "CHUY\u1EC2N SINH \u2022 R\u1EEANG PH\u1EE4C SINH"
+    title: "KAEL \u2014 H\u1ECEA LONG K\u1EF4 S\u0128 CU\u1ED0I C\xD9NG"
+    narration: "Khi m\u1EDF m\u1EAFt l\u1EA7n n\u1EEFa, c\u1EADu \u0111\xE3 chuy\u1EC3n
+      sinh th\xE0nh Kael \u2014 H\u1ECFa Long K\u1EF5 S\u0129 n\u1EAFm gi\u1EEF Th\xE1nh
+      Ki\u1EBFm Vi\xEAm \u0110\u1EBF. H\xE3y v\u01B0\u1EE3t qua ba t\u1EA7ng l\xE3nh
+      \u0111\u1ECBa, thu h\u1ED3i \u1EA4n K\xFD v\xE0 tr\u1EA3m s\xE1t Malakor \u0111\u1EC3
+      m\u1EDF C\u1ED5ng Tr\u1EDF V\u1EC1!"
+    sfx: {fileID: 8300000, guid: 737fafe841adbca4f9f754d5791dd4da, type: 3}
+    flashColor: {r: 1, g: 0.58, b: 0.15, a: 0.65}
+    zoomStart: 1.03
+    zoomEnd: 1.14
+    panStart: {x: -22, y: 0}
+    panEnd: {x: 18, y: 6}
+    autoHoldSeconds: 7.5
+  endingIntroSlide:
+    artwork: {fileID: 0}
+    chapterTag: 
+    title: 
+    narration: 
+    sfx: {fileID: 0}
+    flashColor: {r: 0, g: 0, b: 0, a: 0}
+    zoomStart: 0
+    zoomEnd: 0
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    autoHoldSeconds: 0
+  endingReturnSlide:
+    artwork: {fileID: 0}
+    chapterTag: 
+    title: 
+    narration: 
+    sfx: {fileID: 0}
+    flashColor: {r: 0, g: 0, b: 0, a: 0}
+    zoomStart: 0
+    zoomEnd: 0
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    autoHoldSeconds: 0
+  endingStaySlide:
+    artwork: {fileID: 0}
+    chapterTag: 
+    title: 
+    narration: 
+    sfx: {fileID: 0}
+    flashColor: {r: 0, g: 0, b: 0, a: 0}
+    zoomStart: 0
+    zoomEnd: 0
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    autoHoldSeconds: 0
+  buttonNormalSprite: {fileID: 21300000, guid: 0f3fdfe664064244cb3e3746e3e7af01, type: 3}
+  buttonHoverSprite: {fileID: 21300000, guid: 5f6086fde263c9349a33b5e7955539d3, type: 3}
+  buttonPressedSprite: {fileID: 21300000, guid: 6f2a6a033701ad341af38f53baaf28cf, type: 3}
+  boardFrameSprite: {fileID: 21300000, guid: 270f46bf330840a43a7913ad5226664a, type: 3}
+  endingBgm: {fileID: 8300000, guid: b41eb941593e3ea4ca771e6658d40d6a, type: 3}
+  clickSfx: {fileID: 8300000, guid: ea3fc580d25b91d43833bf8ded2dcb30, type: 3}
+  choiceRevealSfx: {fileID: 8300000, guid: 4974a48a665f2944fac9e95181521256, type: 3}
+  charsPerSecond: 48
 --- !u!1 &1114182447
 GameObject:
   m_ObjectHideFlags: 0
@@ -1942,7 +2045,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 44
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1

@@ -68,6 +68,8 @@ public sealed class MonsterAI : MonoBehaviour
 
     // Malakor Boss state
     private bool bossFightStarted;
+    private bool hasLeftGateBound;
+    private float leftGateClearX;
     private bool isPhaseTwo;
     private bool isShielding;
     private float shieldTimer;
@@ -116,7 +118,20 @@ public sealed class MonsterAI : MonoBehaviour
         if (arenaGates != null)
         {
             for (int i = 0; i < arenaGates.Length; i++)
-                if (arenaGates[i] != null) arenaGates[i].SetActive(false);
+            {
+                var gate = arenaGates[i];
+                if (gate == null) continue;
+                if (kind == EnemyKind.MalakorBoss && gate.transform.position.x < transform.position.x)
+                {
+                    var gateCol = gate.GetComponent<Collider2D>();
+                    float clearX = (gateCol != null && gateCol.bounds.size.x > 0.01f)
+                        ? gateCol.bounds.max.x + 0.65f
+                        : gate.transform.position.x + 1.25f;
+                    leftGateClearX = hasLeftGateBound ? Mathf.Max(leftGateClearX, clearX) : clearX;
+                    hasLeftGateBound = true;
+                }
+                gate.SetActive(false);
+            }
         }
         if (worldHpBarCanvas != null && kind != EnemyKind.MalakorBoss)
             worldHpBarCanvas.gameObject.SetActive(false);
@@ -160,7 +175,8 @@ public sealed class MonsterAI : MonoBehaviour
         float sqrDist = toPlayer.sqrMagnitude;
         if (!isAwake)
         {
-            if ((isVisible || kind == EnemyKind.MalakorBoss) && sqrDist <= wakeRange * wakeRange)
+            bool insideBossArena = kind != EnemyKind.MalakorBoss || !hasLeftGateBound || playerTransform.position.x >= leftGateClearX;
+            if ((isVisible || kind == EnemyKind.MalakorBoss) && insideBossArena && sqrDist <= wakeRange * wakeRange)
                 WakeUp();
             else
                 return;
@@ -201,6 +217,8 @@ public sealed class MonsterAI : MonoBehaviour
         if (kind == EnemyKind.MalakorBoss && !bossFightStarted)
         {
             bossFightStarted = true;
+            attackPauseTimer = 1.1f;
+            actionTimer = 1.35f;
             if (arenaGates != null)
                 for (int i = 0; i < arenaGates.Length; i++)
                     if (arenaGates[i] != null) arenaGates[i].SetActive(true);
@@ -323,6 +341,14 @@ public sealed class MonsterAI : MonoBehaviour
 
     private void TickMalakor(Vector2 toPlayer, float sqrDist, float dt)
     {
+        if (attackPauseTimer > 0f)
+        {
+            FacePlayer(toPlayer.x);
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            animator.SetBool(HashIsMoving, false);
+            return;
+        }
+
         if (pendingBossHitTimer > 0f)
         {
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
